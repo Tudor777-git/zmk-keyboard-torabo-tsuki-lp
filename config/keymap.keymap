@@ -1,14 +1,12 @@
-#include <input/processors.dtsi>
-
-#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
-
-#include <behaviors/hires_dial.dtsi>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <input/processors.dtsi>
 
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+#include <behaviors/hires_dial.dtsi>
 #endif
 
 /* オートマウスレイヤーの挙動調整（レイヤー6を自動有効化） */
@@ -114,9 +112,14 @@
     };
 };
 
-/* トラックボール入力でレイヤー6へ自動切替（1000ms操作なしで復帰） */
+/* トラックボール入力で上下左右反転＋レイヤー6へ自動切替（1000ms操作なしで復帰） */
 
-&pointing_listener { input-processors = <&zip_temp_layer 6 1000>; };
+&pointing_listener {
+    input-processors = <
+        &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
+        &zip_temp_layer 6 1000
+    >;
+};
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 
