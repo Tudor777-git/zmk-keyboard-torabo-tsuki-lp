@@ -97,5 +97,3 @@
 &hires_dial_radial_controller {
     sensor = <&hires_dial>;
 };
-
-#include "../../config/pointing-dial.dtsi"
