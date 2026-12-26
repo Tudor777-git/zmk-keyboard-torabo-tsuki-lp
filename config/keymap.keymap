@@ -16,9 +16,9 @@
 
     /* クリック操作中にレイヤー6が勝手に解除されないよう保護するキー番号
        番号は keymap の並び順（Lレイアウト基準、0〜65）
-       U I / S D F / J K L と、修飾キー（Ctrl Alt GUI Shift） */
+       U I / S D F / J K L と、修飾キー（Ctrl Alt GUI Shift）、ダイヤルの押し込み（66） */
 
-    excluded-positions = <19 20 26 27 28 33 34 35 53 54 55 58 59 63 64>;
+    excluded-positions = <19 20 26 27 28 33 34 35 53 54 55 58 59 63 64 66>;
 };
 
 / {
@@ -31,7 +31,10 @@
 &none  &mt ESCAPE Q  &kp W         &kp E         &kp R     &kp T                                                          &kp Y        &kp U    &kp I      &kp O     &kp P                 &none
 &none  &kp A         &kp S         &kp D         &kp F     &kp G        &none                      &none                  &kp H        &kp J    &kp K      &kp L     &kp SEMI              &none
 &none  &kp Z         &kp X         &kp C         &kp V     &kp B        &none                      &kp RET                &kp N        &lt 6 M  &kp COMMA  &kp DOT   &mt RIGHT_SHIFT FSLH  &none
-&none  &kp LCTRL     &kp LEFT_ALT  &kp LEFT_GUI  &kp BSPC  &lt 2 SPACE  &mt LEFT_SHIFT LANGUAGE_4  &mt RSHIFT LANGUAGE_2  &lt 1 ENTER  &none    &none      &kp RGUI  &kp RCTRL             &none
+&none  &kp LCTRL     &kp LEFT_ALT  &kp LEFT_GUI  &kp BSPC  &lt 2 SPACE  &mt LEFT_SHIFT LANGUAGE_1  &mt RSHIFT LANGUAGE_2  &lt 1 ENTER  &none    &none      &kp RGUI  &kp RCTRL             &none
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&mkp LCLK  /* ダイヤルの押し込み */
+#endif
             >;
         };
 
@@ -42,6 +45,9 @@
 &none  &kp TAB     &kp N4  &kp N5     &kp N6   &kp FSLH         &none          &none   &trans  &kp F5  &kp F6   &kp F7   &kp F8   &none
 &none  &kp BSPC    &kp N1  &kp N2     &kp N3   &kp MINUS        &none          &trans  &trans  &kp F1  &kp F2   &kp F3   &kp F4   &none
 &none  &kp DELETE  &kp N0  &kp COMMA  &kp DOT  &kp KP_PLUS      &kp LS(MINUS)  &trans  &trans  &none   &none    &trans   &trans   &none
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans  /* ダイヤルの押し込み */
+#endif
             >;
         };
 
@@ -52,6 +58,9 @@
 &none  &kp LEFT_BRACKET      &kp EQUAL      &kp RIGHT_BRACKET      &kp BACKSLASH      &none            &trans  &trans  &kp LEFT    &kp DOWN        &kp UP_ARROW  &kp RIGHT             &kp SINGLE_QUOTE  &none
 &none  &kp LS(LEFT_BRACKET)  &kp LS(EQUAL)  &kp LS(RIGHT_BRACKET)  &kp LS(BACKSLASH)  &kp LS(INT_YEN)  &trans  &trans  &kp MINUS   &kp LS(INT_RO)  &kp LS(SEMI)  &kp LS(SINGLE_QUOTE)  &kp INT_RO        &none
 &none  &trans                &trans         &trans                 &trans             &trans           &trans  &trans  &mo 3       &trans          &trans        &trans                &trans            &none
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans  /* ダイヤルの押し込み */
+#endif
             >;
         };
 
@@ -62,6 +71,9 @@
 &none  &kp LCTRL   &kp LALT      &kp LGUI      &kp LSHIFT    &kp TAB       &none   &none   &kp LEFT  &kp DOWN       &kp UP_ARROW  &kp RIGHT  &kp TAB     &none
 &none  &kp C_PREV  &kp C_PP      &kp C_NEXT    &kp C_VOL_DN  &kp C_VOL_UP  &none   &trans  &kp BSPC  &kp DELETE     &none         &none      &none       &none
 &none  &trans      &trans        &trans        &kp DELETE    &trans        &trans  &trans  &trans    &none          &none         &trans     &trans      &none
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans  /* ダイヤルの押し込み */
+#endif
             >;
         };
 
@@ -74,6 +86,9 @@
 &none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
 &none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans  /* ダイヤルの押し込み */
+#endif
             >;
         };
 
@@ -86,6 +101,9 @@
 &none  &out OUT_USB  &out OUT_BLE  &out OUT_TOG  &none         &none         &none  &none  &none  &none  &none  &none  &none       &none
 &none  &bt BT_PRV    &bt BT_NXT    &none         &none         &none         &none  &none  &none  &none  &none  &none  &none       &none
 &none  &none         &none         &none         &none         &to 0         &none  &none  &to 0  &none  &none  &none  &none       &none
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans  /* ダイヤルの押し込み */
+#endif
             >;
         };
 
@@ -98,6 +116,9 @@
 &none  &trans  &mkp MCLK  &mkp RCLK  &mkp LCLK  &trans  &none   &none   &trans  &mkp LCLK  &mkp RCLK  &mkp MCLK  &trans  &none
 &none  &trans  &trans     &trans     &trans     &trans  &none   &trans  &trans  &trans     &trans     &trans     &trans  &none
 &none  &trans  &trans     &trans     &trans     &trans  &trans  &trans  &trans  &none      &none      &trans     &trans  &none
+#if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
+&trans  /* ダイヤルの押し込み */
+#endif
             >;
         };
     };
@@ -114,7 +135,9 @@
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 
-&{/keymap/layer_0} { sensor-bindings = <&hires_dial_scroll 1 1>; };
+/* 入力5に対して出力1（感度1/5） */
+
+&{/keymap/layer_0} { sensor-bindings = <&hires_dial_scroll 5 1>; };
 
 &{/keymap/layer_1} { sensor-bindings = <&hires_dial_scroll 10 1>; };
 
