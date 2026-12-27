@@ -65,6 +65,15 @@
             tapping-term-ms = <200>;
             bindings = <&kp>, <&lang_exit>;
         };
+
+        /* 通常は BackSpace、Shift を押しながらだと Delete */
+
+        bs_del: bs_del {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BSPC>, <&kp DELETE>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
     };
 
     combos {
@@ -90,7 +99,7 @@
 &none  &mt_tap ESCAPE Q   &mt_tap LEFT_BRACKET W  &kp E         &kp R                      &kp T                                                  &kp Y        &kp U    &kp I      &kp O     &kp P                     &none
 &none  &kp A              &kp S                   &kp D         &kp F                      &kp G        &none                           &none     &kp H        &kp J    &kp K      &kp L     &kp MINUS                 &none
 &none  &kp Z              &kp X                   &kp C         &kp V                      &kp B        &none                           &kp RET   &lt 1 N      &lt 6 M  &kp COMMA  &kp DOT   &mt_bal RIGHT_SHIFT FSLH  &none
-&none  &mt_bal LCTRL TAB  &kp LEFT_ALT            &kp LEFT_GUI  &mt_lang LCTRL LANGUAGE_2  &lt 2 SPACE  &mt_lang LEFT_SHIFT LANGUAGE_1  &kp BSPC  &lt 1 ENTER  &none    &none      &kp RGUI  &kp RCTRL                 &none
+&none  &mt_bal LCTRL TAB  &kp LEFT_ALT            &kp LEFT_GUI  &mt_lang LCTRL LANGUAGE_2  &lt 2 SPACE  &mt_lang LEFT_SHIFT LANGUAGE_1  &bs_del   &lt 1 ENTER  &none    &none      &kp RGUI  &kp RCTRL                 &none
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 &mkp LCLK  /* ダイヤルの押し込み */
 #endif
