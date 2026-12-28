@@ -4,6 +4,7 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <input/processors.dtsi>
+#include <scroll-snap.dtsi>
 
 #if defined(TORABO_TSUKI_LP_INPUT_HIRES_DIAL)
 #include <behaviors/hires_dial.dtsi>
@@ -215,14 +216,15 @@
         &zip_temp_layer 6 1000
     >;
 
-    /* レイヤー7の間は、ボールの動きをスクロールに変える（最後の数字を大きくすると遅くなる） */
+    /* レイヤー7の間は、ボールの動きをスクロールに変え、縦か横の近いほうへそろえる（最後の数字を大きくすると遅くなる） */
 
     scroller {
         layers = <7>;
         input-processors = <
-            &zip_xy_transform INPUT_TRANSFORM_X_INVERT
+            &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
             &zip_temp_layer 6 1000
             &zip_xy_to_scroll_mapper
+            &zip_scroll_snap
             &zip_scroll_scaler 1 5
         >;
     };
